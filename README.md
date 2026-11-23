@@ -1,5 +1,7 @@
 # GasolinaTrack
 
+Repositorio: https://github.com/jennifer17enoe-png/gasolinatrack
+
 Registro descentralizado de cargas de combustible en Solana Devnet. Cada wallet propietaria administra sus vehículos y el historial de repostajes asociado a cada uno. El importe de cada carga se calcula **dentro del programa On-Chain**, no en el navegador.
 
 ## 1. Propósito y justificación temática
