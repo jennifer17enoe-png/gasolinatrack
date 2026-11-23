@@ -1,0 +1,16 @@
+# Rust / Anchor
+target/*
+!target/.gitkeep
+!target/deploy/
+target/deploy/*
+!target/deploy/gasolinatrack-keypair.json
+
+# Node / frontend
+node_modules/
+dist/
+.env
+*.tsbuildinfo
+
+# Herramientas locales
+.npm-repair/
+.anchor/

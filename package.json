@@ -1,0 +1,17 @@
+{
+  "name": "gasolinatrack-root",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comandos de construcción, prueba y despliegue de GasolinaTrack",
+  "scripts": {
+    "build": "anchor build",
+    "test": "anchor test",
+    "idl": "anchor idl build",
+    "deploy:devnet": "anchor deploy --program-name gasolinatrack --provider.cluster devnet --program-keypair target/deploy/gasolinatrack-keypair.json",
+    "deploy:devnet:manual": "node scripts/deploy-devnet.mjs",
+    "keys:sync": "anchor keys sync",
+    "frontend:dev": "npm --prefix app run dev",
+    "frontend:build": "npm --prefix app run build",
+    "frontend:typecheck": "npm --prefix app run typecheck"
+  }
+}

@@ -1,0 +1,537 @@
+{
+  "address": "7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2",
+  "metadata": {
+    "name": "gasolinatrack",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Registro descentralizado de cargas de combustible en Solana"
+  },
+  "instructions": [
+    {
+      "name": "create_vehicle",
+      "docs": [
+        "Crea el perfil de un vehículo propiedad del firmante."
+      ],
+      "discriminator": [
+        13,
+        164,
+        88,
+        169,
+        171,
+        186,
+        146,
+        0
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vehicle",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  104,
+                  105,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "vehicle_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "vehicle_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "delete_entry",
+      "docs": [
+        "Cierra la carga más reciente y devuelve el alquiler al propietario.",
+        "",
+        "Los `remaining_accounts` deben contener TODAS las demás cargas activas",
+        "del vehículo para poder recalcular el último kilómetro restante."
+      ],
+      "discriminator": [
+        227,
+        198,
+        83,
+        191,
+        70,
+        23,
+        194,
+        58
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vehicle",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  104,
+                  105,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  101,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              },
+              {
+                "kind": "account",
+                "path": "entry.sequence",
+                "account": "FuelEntry"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "register_entry",
+      "docs": [
+        "Registra una carga de combustible. El importe se calcula siempre en el programa."
+      ],
+      "discriminator": [
+        198,
+        25,
+        1,
+        183,
+        73,
+        219,
+        215,
+        14
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vehicle",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  104,
+                  105,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  101,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.entry_seq",
+                "account": "VehicleProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "odometer_m",
+          "type": "u64"
+        },
+        {
+          "name": "liters_ml",
+          "type": "u64"
+        },
+        {
+          "name": "price_milli",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_entry",
+      "docs": [
+        "Modifica litros, precio y/o kilómetro de una carga existente.",
+        "",
+        "Los `remaining_accounts` deben contener TODAS las demás cargas activas",
+        "del vehículo. El programa exige que el número coincida con",
+        "`VehicleProfile.active_entries - 1`, de modo que el cliente no pueda",
+        "ocultar cargas para falsear el orden cronológico."
+      ],
+      "discriminator": [
+        70,
+        47,
+        181,
+        2,
+        1,
+        40,
+        2,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "vehicle",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  104,
+                  105,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  117,
+                  101,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "vehicle.vehicle_id",
+                "account": "VehicleProfile"
+              },
+              {
+                "kind": "account",
+                "path": "entry.sequence",
+                "account": "FuelEntry"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "odometer_m",
+          "type": "u64"
+        },
+        {
+          "name": "liters_ml",
+          "type": "u64"
+        },
+        {
+          "name": "price_milli",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "FuelEntry",
+      "discriminator": [
+        131,
+        150,
+        213,
+        220,
+        83,
+        147,
+        25,
+        199
+      ]
+    },
+    {
+      "name": "VehicleProfile",
+      "discriminator": [
+        24,
+        18,
+        130,
+        61,
+        243,
+        113,
+        231,
+        214
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "EmptyVehicleId",
+      "msg": "El identificador del vehículo no puede estar vacío."
+    },
+    {
+      "code": 6001,
+      "name": "VehicleIdTooLong",
+      "msg": "El identificador del vehículo excede 32 caracteres."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidLiters",
+      "msg": "Los litros deben ser mayores que cero."
+    },
+    {
+      "code": 6003,
+      "name": "InvalidPrice",
+      "msg": "El precio por litro debe ser mayor que cero."
+    },
+    {
+      "code": 6004,
+      "name": "InvalidOdometer",
+      "msg": "El kilómetro debe ser mayor que cero y mayor que el último registrado."
+    },
+    {
+      "code": 6005,
+      "name": "Unauthorized",
+      "msg": "La wallet firmante no es la propietaria de la cuenta."
+    },
+    {
+      "code": 6006,
+      "name": "InvalidVehicleRelation",
+      "msg": "La carga no pertenece al perfil del vehículo indicado."
+    },
+    {
+      "code": 6007,
+      "name": "InvalidEntrySet",
+      "msg": "El conjunto de cargas entregado no coincide con el perfil."
+    },
+    {
+      "code": 6008,
+      "name": "ChronologyViolation",
+      "msg": "La modificación rompe el orden cronológico de las cargas."
+    },
+    {
+      "code": 6009,
+      "name": "EntryNotLatest",
+      "msg": "Solamente se puede eliminar la carga más reciente."
+    },
+    {
+      "code": 6010,
+      "name": "ArithmeticOverflow",
+      "msg": "Desbordamiento aritmético al calcular el importe."
+    }
+  ],
+  "types": [
+    {
+      "name": "FuelEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "vehicle",
+            "type": "pubkey"
+          },
+          {
+            "name": "sequence",
+            "type": "u64"
+          },
+          {
+            "name": "odometer_m",
+            "type": "u64"
+          },
+          {
+            "name": "liters_ml",
+            "type": "u64"
+          },
+          {
+            "name": "price_milli",
+            "type": "u64"
+          },
+          {
+            "name": "total_milli",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VehicleProfile",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "vehicle_id",
+            "type": "string"
+          },
+          {
+            "name": "latest_odometer_m",
+            "docs": [
+              "Último odómetro registrado, en metros."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "entry_seq",
+            "docs": [
+              "Próximo número de secuencia (también semilla PDA de la siguiente carga)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "active_entries",
+            "docs": [
+              "Cargas activas; se incrementa al registrar y se reduce al cerrar."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

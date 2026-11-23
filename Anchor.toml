@@ -1,0 +1,19 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+gasolinatrack = "7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2"
+
+[programs.devnet]
+gasolinatrack = "7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npm --prefix app run test:anchor"
