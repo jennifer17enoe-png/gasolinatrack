@@ -87,8 +87,9 @@ gasolinatrack/
 ├── idl/gasolinatrack.json         Copia del IDL para el programa
 ├── scripts/
 │   ├── generate-program-keypair.mjs
+│   ├── deploy-devnet.mjs          Despliegue directo con BPFLoaderUpgradeab1e
 │   └── verify-idl.mjs             Verifica discriminadores y PDAs sin red
-└── target/deploy/                 Keypair del programa (no desplegado)
+└── target/deploy/                 Keypair del programa usado en Devnet
 ```
 
 ## 5. Cuentas, semillas y unidades
@@ -350,7 +351,7 @@ La wallet desconectada, la ausencia de vehículos y la ausencia de cargas tienen
 6. `cargo fmt --check` → exit 0.
 7. Despliegue Devnet → `DEPLOYED_OK=true`, firma `3MKq6dZSS…pBkJbDVEMMeaCBnGSrFpphhSs`, slot `525336599`, `meta.err = null`.
 8. Cuenta del programa verificada en RPC: `executable = true`, owner `BPFLoaderUpgradeab1e…`.
-9. Pruebas reales en Devnet → **12 passing (24s)**, exit 0; las 12 incluyen las 10 obligatorias y 2 adicionales.
+9. Pruebas reales en Devnet → **12 passing**, exit 0 (última corrida 19s); las 12 incluyen las 10 obligatorias y 2 adicionales.
 10. Enlaces verificables: [programa en Explorer](https://explorer.solana.com/address/7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2?cluster=devnet) y [transacción de despliegue](https://explorer.solana.com/tx/3MKq6dZSSCEUUscfv8As1c4sqN7xbuYTwZxhUL6wrKoQ97vHS2X9smNjVmzPTxmpBkJbDVEMMeaCBnGSrFpphhSs?cluster=devnet).
 
 No se capturó evidencia visual del frontend con wallet conectada: las pruebas y el despliegue se hicieron por CLI/API. Esa captura queda como paso opcional de demostración.
