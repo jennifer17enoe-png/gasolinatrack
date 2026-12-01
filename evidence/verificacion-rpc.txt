@@ -1,0 +1,78 @@
+Verificación independiente en Devnet — GasolinaTrack
+Fecha: 2026-11-30 (UTC)
+RPC: https://api.devnet.solana.com
+Program ID: 7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2
+
+Método: getSignaturesForAddress + getSignatureStatuses + getTransaction
+        + getAccountInfo + getBlockTime, sin credenciales y sin claves privadas.
+        Los discriminadores se calcularon como sha256("global:<nombre>")[:8]
+        y los argumentos se decodificaron con Borsh (u64 little-endian).
+
+1) CUENTA DEL PROGRAMA
+   executable = true
+   owner = BPFLoaderUpgradeab1e11111111111111111111111
+   data len = 36 bytes, lamports = 833120
+   ProgramData = DDgAagzFSyXs2Ngm5tQHBai4Bj9mHPGvLdifA6TgPKNj
+   upgrade authority = 5F6Jyyx8ZeBDheCcUjtbYmMnJpS8xZW1xg9NdenHiWZD
+
+2) DESPLIEGUE
+   firma = 3MKq6dZSSCEUUscfv8As1c4sqN7xbuYTwZxhUL6wrKoQ97vHS2X9smNjVmzPTxmpBkJbDVEMMeaCBnGSrFpphhSs
+   slot = 525336599, confirmationStatus = finalized, err = null
+
+3) TRANSACCIONES FUNCIONALES (todas finalized, err = null)
+
+   create_vehicle  slot 525337924  fee 5000
+     firma: 3vxSq4nxziMUGqyMFMBvbpwVm6n46FdbjuXaoVZmNfZtWoamCYrDQNv8V3jMiLSNqnYBhDi6uuECQdqGRmHkcdDY
+     args: vehicle_id = "TEST-MWSVHVXA"
+     vehicle PDA: 9CLWqRpojXUVtvKGMCAkBK7D573fa3KaQ1rw9woSVpoa
+
+   register_entry  slot 525337929  fee 5000
+     firma: SoM11HLFWRrBBiM2mJjvSaeDNwB8vv52nDSCQ8HzCNj4nTBZRTsXY2R4xiRKnEmWstzNxAZLt2EfnJ3GCfYNJLR
+     args: (odometer_m=120000, liters_ml=40000, price_milli=1500) -> total_milli=60000
+     entry PDA: 5VuSaijaUdQvJ7SeRh7HbaY5t9H9jPVTm8nCtAA592LX
+
+   create_vehicle  slot 525337934  fee 5000  (segundo vehículo, prueba de filtro)
+     firma: 4YqmJsxs4MAVbkik7WeovUM5JDoZ1z8GGRgURAmNCdUZLteqop8bqPMnrv29iB72zZRm75zhvKrE47chNDioFSBA
+     args: vehicle_id = "OTRO-MWSVHVXA"
+     vehicle PDA: 8HoSH9eDC5iFxqw4NQHZXhmvwXy8pVQXpSertVS9fBcm
+
+   update_entry  slot 525337938  fee 5000
+     firma: 27PiXktBCcZAEFKfTky3TTe3xsSe78xEFMd5FgYuVD3JPU1x754vHkXmoxJFJLdp7zSJbpu3WRA9u5ibVdryHvc9
+     args: (odometer_m=121000, liters_ml=41000, price_milli=1600) -> total_milli=65600
+     entry PDA: 5VuSaijaUdQvJ7SeRh7HbaY5t9H9jPVTm8nCtAA592LX
+
+   register_entry  slot 525337970  fee 5000
+     firma: bg4cUB9yed2CiFxPjVVCzLCZtwYaMw4dE1pfa8nH7UuDcTy73T9PN2aUz3E6PpzJxWEw1RfLMSBTke724iFg8Kc
+     args: (odometer_m=130000, liters_ml=10000, price_milli=1700) -> total_milli=17000
+     entry PDA: C3psV8E6MQnHGCW5r9idijDZvgyE1PxTYaosGUWoW8iS
+
+   delete_entry  slot 525337984  fee 5000
+     firma: 2aUzip6FhedaicHe3C1pBWF1UWAy4GZ2BW3LJDozp29TWNDMZRJHy9HoCymWxGc8ioC7W2fXY3DkRfJC8C3b3s19
+     sin argumentos; remaining_accounts = [5VuSaijaUdQvJ7SeRh7HbaY5t9H9jPVTm8nCtAA592LX]
+     entry PDA cerrada: C3psV8E6MQnHGCW5r9idijDZvgyE1PxTYaosGUWoW8iS
+
+   register_entry  slot 525337991  fee 5000
+     firma: 46TjY3AgBgW32QPUnSGyX6eG7FCLqaYiC9ZBbtwhhBxcEDoWCLqtPLv6Kdt2BoLKMKK3zMjZUYijne6Y9n8u5ndG
+     args: (odometer_m=140000, liters_ml=12000, price_milli=1800) -> total_milli=21600
+     entry PDA: CYughCrNHbk3ghbdMT7cxPgAJs73HjjJncpdctq3NkEn
+
+   Todas las cuentas de owner de estas instrucciones:
+   5F6Jyyx8ZeBDheCcUjtbYmMnJpS8xZW1xg9NdenHiWZD
+
+4) ESTADO FINAL DE CUENTAS (getAccountInfo, 30-nov-2026)
+   VehicleProfile 9CLWqRpojXUVtvKGMCAkBK7D573fa3KaQ1rw9woSVpoa:
+     vehicle_id=TEST-MWSVHVXA  latest_odometer_m=140000  created_at=1795414602
+     entry_seq=3  active_entries=2  bump=255
+   FuelEntry 5VuSaijaUdQvJ7SeRh7HbaY5t9H9jPVTm8nCtAA592LX:
+     sequence=0  odometer_m=121000  liters_ml=41000  price_milli=1600
+     total_milli=65600  created_at=1795414603  bump=252
+   FuelEntry C3psV8E6MQnHGCW5r9idijDZvgyE1PxTYaosGUWoW8iS:
+     getAccountInfo -> value = null (cuenta cerrada, rent devuelta al owner)
+   FuelEntry CYughCrNHbk3ghbdMT7cxPgAJs73HjjJncpdctq3NkEn:
+     sequence=2  odometer_m=140000  liters_ml=12000  price_milli=1800
+     total_milli=21600  created_at=1795414618  bump=255
+
+5) IDL
+   sha256(idl/gasolinatrack.json) = sha256(app/src/idl/gasolinatrack.json)
+     = 788e949aa6c62ee999d0c0be531efb60544971589396b6f3103011eec3cd2f47
+   verify-idl: 17/17 comprobaciones OK (nombres, discriminadores, semillas y errores 6000-6010).

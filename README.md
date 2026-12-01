@@ -2,9 +2,11 @@
 
 Repositorio: https://github.com/jennifer17enoe-png/gasolinatrack
 
-**Autora:** Jennifer Enoe López de la Cruz
-**Correo institucional (WayLearn):** jennifer_delacruz@upatlautla.edu.mx
-**Correo personal:** jennifer17enoe@gmail.com
+**Autora (nombre para el certificado):** Jennifer Enoe López de la Cruz
+**Correo utilizado en el registro (destinatario del certificado):** jennifer_delacruz@upatlautla.edu.mx
+**Correo personal (referencia):** jennifer17enoe@gmail.com
+
+**Ruta elegida: proyecto propio.** El modelo de datos, las semillas PDA, las reglas de integridad y la interfaz se diseñaron para el control de consumo de combustible; no se parte del template `Registro-Ventas-Solana-PDA`.
 
 Registro descentralizado de cargas de combustible en Solana Devnet. Cada wallet propietaria administra sus vehículos y el historial de repostajes asociado a cada uno. El importe de cada carga se calcula **dentro del programa On-Chain**, no en el navegador.
 
@@ -354,4 +356,4 @@ La wallet desconectada, la ausencia de vehículos y la ausencia de cargas tienen
 9. Pruebas reales en Devnet → **12 passing**, exit 0 (última corrida 19s); las 12 incluyen las 10 obligatorias y 2 adicionales.
 10. Enlaces verificables: [programa en Explorer](https://explorer.solana.com/address/7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2?cluster=devnet) y [transacción de despliegue](https://explorer.solana.com/tx/3MKq6dZSSCEUUscfv8As1c4sqN7xbuYTwZxhUL6wrKoQ97vHS2X9smNjVmzPTxmpBkJbDVEMMeaCBnGSrFpphhSs?cluster=devnet).
 
-No se capturó evidencia visual del frontend con wallet conectada: las pruebas y el despliegue se hicieron por CLI/API. Esa captura queda como paso opcional de demostración.
+Las firmas de las operaciones funcionales, las direcciones públicas y el detalle resultado esperado / observado se recopilan en [`evidence/EVIDENCIAS.md`](evidence/EVIDENCIAS.md). El volcado de la comprobación realizada directamente contra RPC (8 transacciones `finalized` con `err = null` y estado final de las cuentas) está en [`evidence/verificacion-rpc.txt`](evidence/verificacion-rpc.txt). La checklist admite capturas **o** al menos una transacción verificable; se entregan ocho transacciones verificables en Explorer. Si se ejecuta en local con Phantom, se puede añadir `evidence/frontend.png` como prueba visual complementaria.

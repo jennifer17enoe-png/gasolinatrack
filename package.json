@@ -5,7 +5,7 @@
   "description": "Comandos de construcción, prueba y despliegue de GasolinaTrack",
   "scripts": {
     "build": "anchor build",
-    "test": "anchor test",
+    "test": "npm --prefix app run test:anchor",
     "idl": "anchor idl build",
     "deploy:devnet": "anchor deploy --program-name gasolinatrack --provider.cluster devnet --program-keypair target/deploy/gasolinatrack-keypair.json",
     "deploy:devnet:manual": "node scripts/deploy-devnet.mjs",
