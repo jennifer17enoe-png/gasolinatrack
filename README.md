@@ -238,7 +238,7 @@ solana program show 7KFYu4JqXCkuLSbTi2JomA5R3CX7oExRQVAV34MtUqh2 --url devnet
 ```bash
 # Desde gasolinatrack/
 npm run build              # anchor build
-npm test                   # anchor test (requiere validador local / Devnet configurado)
+npm test                   # ts-mocha sobre app/tests (Devnet; requiere ANCHOR_PROVIDER_URL y ANCHOR_WALLET)
 npm run idl                # anchor idl build
 npm run deploy:devnet      # anchor deploy ( CLI 0.32.1 puede fallar con "program not found")
 npm run deploy:devnet:manual # despliegue directo con BPFLoaderUpgradeab1e (usado aquí)
